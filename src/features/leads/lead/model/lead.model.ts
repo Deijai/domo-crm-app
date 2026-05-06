@@ -1,0 +1,21 @@
+import { BaseEntity, ID, ISODateString } from '../../../../shared/model/base.model';
+export type Lead = BaseEntity & {
+  name: string;
+  companyName?: string;
+  document?: string;
+  email?: string;
+  phone?: string;
+  whatsapp?: string;
+  sourceId?: string;
+  statusId: string;
+  assignedTo?: string;
+  campaignId?: string;
+  score?: number;
+  interest?: string;
+  estimatedValue?: number;
+  convertedCustomerId?: string;
+  convertedOpportunityId?: string;
+  convertedAt?: string;
+  lostReason?: string;
+  notes?: string;
+};

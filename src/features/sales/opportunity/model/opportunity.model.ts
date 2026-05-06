@@ -1,0 +1,20 @@
+import { BaseEntity, ID, ISODateString } from '../../../../shared/model/base.model';
+export type Opportunity = BaseEntity & {
+  pipelineId: string;
+  stageId: string;
+  customerId?: string;
+  leadId?: string;
+  ownerId: string;
+  title: string;
+  description?: string;
+  value?: number;
+  weightedValue?: number;
+  probability?: number;
+  expectedCloseDate?: string;
+  closedAt?: string;
+  status?: 'open' | 'won' | 'lost' | 'canceled' | 'open';
+  lostReasonId?: string;
+  competitor?: string;
+  campaignId?: string;
+  notes?: string;
+};

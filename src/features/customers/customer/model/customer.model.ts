@@ -1,0 +1,26 @@
+import { BaseEntity, ID, ISODateString } from '../../../../shared/model/base.model';
+export type Customer = BaseEntity & {
+  companyId?: string;
+  branchId?: string;
+  code?: string;
+  name: string;
+  fantasyName?: string;
+  type: 'person' | 'company';
+  document?: string;
+  email?: string;
+  phone?: string;
+  whatsapp?: string;
+  website?: string;
+  segmentId?: string;
+  statusId?: string;
+  source?: string;
+  creditLimit?: number;
+  availableCredit?: number;
+  paymentConditionId?: string;
+  priceTableId?: string;
+  ownerId: string;
+  latitude?: number;
+  longitude?: number;
+  notes?: string;
+  active?: boolean;
+};

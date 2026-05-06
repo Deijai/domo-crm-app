@@ -1,0 +1,20 @@
+import { BaseEntity, ID, ISODateString } from '../../../../shared/model/base.model';
+export type Order = BaseEntity & {
+  number: string;
+  customerId: string;
+  opportunityId?: string;
+  proposalId?: string;
+  sellerId: string;
+  status?: 'draft' | 'pending' | 'approved' | 'rejected' | 'invoiced' | 'canceled' | 'draft';
+  issueDate: string;
+  deliveryDate?: string;
+  subtotal?: number;
+  discountTotal?: number;
+  taxTotal?: number;
+  total?: number;
+  paymentConditionId?: string;
+  paymentMethodId?: string;
+  notes?: string;
+  erpId?: string;
+  syncedAt?: string;
+};
