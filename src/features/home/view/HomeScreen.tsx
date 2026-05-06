@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
 import {
     Pressable,
     ScrollView,
@@ -13,11 +14,11 @@ import { darkTheme, lightTheme } from '@/src/theme/colors';
 
 export default function HomeScreen() {
     const { theme } = useThemeStore();
-    const { user } = useAuthStore();
+    const { firebaseUser, appUser } = useAuthStore();
 
     const colors = theme === 'dark' ? darkTheme : lightTheme;
 
-    const userName = user?.displayName || 'Usuário';
+    const userName = appUser?.name || firebaseUser?.displayName || 'Usuário';
 
     return (
         <View style={[styles.container, { backgroundColor: colors.background }]}>
@@ -38,7 +39,7 @@ export default function HomeScreen() {
 
                     <Pressable
                         style={[styles.settingsButton, { backgroundColor: colors.input }]}
-                    // onPress={() => router.push('/(tabs)/settings' as const)}
+                        onPress={() => router.push('/(tabs)/settings' as const)}
                     >
                         <Ionicons name="settings-outline" size={22} color={colors.text} />
                     </Pressable>
@@ -46,88 +47,74 @@ export default function HomeScreen() {
 
                 <View style={[styles.heroCard, { backgroundColor: colors.primary }]}>
                     <View>
-                        <Text style={styles.heroTitle}>Cadastro de Produtos</Text>
+                        <Text style={styles.heroTitle}>Domo CRM</Text>
 
                         <Text style={styles.heroSubtitle}>
-                            Gerencie seus produtos com formulários avançados, validações e organização profissional.
+                            Organize clientes, leads, oportunidades, atividades e vendas em um fluxo comercial completo.
                         </Text>
                     </View>
 
-                    <Ionicons name="cube-outline" size={54} color="#111111" />
+                    <Ionicons name="briefcase-outline" size={54} color="#111111" />
                 </View>
 
                 <Text style={[styles.sectionTitle, { color: colors.text }]}>
-                    Menu principal
+                    Próximas etapas
                 </Text>
 
                 <View style={styles.grid}>
-                    <Pressable
-                        style={[styles.menuCard, { backgroundColor: colors.card }]}
-                    // onPress={() => router.push('/(tabs)/products' as const)}
-                    >
+                    <Pressable style={[styles.menuCard, { backgroundColor: colors.card }]}>
                         <View style={[styles.iconBox, { backgroundColor: colors.input }]}>
-                            <Ionicons name="add-circle-outline" size={28} color={colors.primary} />
+                            <Ionicons name="people-outline" size={28} color={colors.primary} />
                         </View>
 
                         <Text style={[styles.menuTitle, { color: colors.text }]}>
-                            Novo Produto
+                            Clientes
                         </Text>
 
                         <Text style={[styles.menuDescription, { color: colors.textSecondary }]}>
-                            Criar cadastro completo
+                            Primeiro cadastro comercial do CRM
                         </Text>
                     </Pressable>
 
-                    <Pressable
-                        style={[styles.menuCard, { backgroundColor: colors.card }]}
-                        onPress={() => { }}
-                    >
+                    <Pressable style={[styles.menuCard, { backgroundColor: colors.card }]}>
                         <View style={[styles.iconBox, { backgroundColor: colors.input }]}>
-                            <Ionicons name="list-outline" size={28} color={colors.primary} />
+                            <Ionicons name="person-add-outline" size={28} color={colors.primary} />
                         </View>
 
                         <Text style={[styles.menuTitle, { color: colors.text }]}>
-                            Produtos
+                            Leads
                         </Text>
 
                         <Text style={[styles.menuDescription, { color: colors.textSecondary }]}>
-                            Consultar cadastrados
+                            Entrada de novos interessados
                         </Text>
                     </Pressable>
 
-                    <Pressable
-                        style={[styles.menuCard, { backgroundColor: colors.card }]}
-                    // onPress={
-                    //     () => router.push('/(tabs)/settings' as const)
-                    // }
-                    >
+                    <Pressable style={[styles.menuCard, { backgroundColor: colors.card }]}>
                         <View style={[styles.iconBox, { backgroundColor: colors.input }]}>
-                            <Ionicons name="person-outline" size={28} color={colors.primary} />
+                            <Ionicons name="trending-up-outline" size={28} color={colors.primary} />
                         </View>
 
                         <Text style={[styles.menuTitle, { color: colors.text }]}>
-                            Perfil
+                            Oportunidades
                         </Text>
 
                         <Text style={[styles.menuDescription, { color: colors.textSecondary }]}>
-                            Dados e preferências
+                            Funil e negociação comercial
                         </Text>
                     </Pressable>
 
-                    <Pressable
-                        style={[styles.menuCard, { backgroundColor: colors.card }]}
-                        onPress={() => { }}
-                    >
+                    <Pressable style={[styles.menuCard, { backgroundColor: colors.card }]}>
                         <View style={[styles.iconBox, { backgroundColor: colors.input }]}>
-                            <Ionicons name="color-palette-outline" size={28} color={colors.primary} />
+                            <Ionicons name="calendar-outline" size={28} color={colors.primary} />
                         </View>
 
                         <Text style={[styles.menuTitle, { color: colors.text }]}>
-                            Tema
+                            Atividades
                         </Text>
 
                         <Text style={[styles.menuDescription, { color: colors.textSecondary }]}>
-                            Dark e Light
+                            Agenda, tarefas e follow-ups
                         </Text>
                     </Pressable>
                 </View>
